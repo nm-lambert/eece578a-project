@@ -692,6 +692,7 @@ OptionMultiple<PTATY> Options::PASelected(
     {PTATY::Steensgaard_WPA, "steens", "Steensgaard's pointer analysis"},
     // Disabled till further work is done.
     {PTATY::FSSPARSE_WPA, "fspta", "Sparse flow sensitive pointer analysis"},
+    {PTATY::FSSPARSE_DDA_WPA, "fspta-dda", "Sparse flow sensitive analysis with context-sensitive AUX analysis"},
     {PTATY::VFS_WPA, "vfspta", "Versioned sparse flow-sensitive points-to analysis"},
     {PTATY::TypeCPP_WPA, "type", "Type-based fast analysis for Callgraph, PAG and CHA"},
 }

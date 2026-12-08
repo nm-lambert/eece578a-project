@@ -1,3 +1,14 @@
+# Instructions for running the experiments
+
+```
+./experiments/scripts/build.sh
+./experiments/scripts/run.sh
+```
+
+Results will be located under `./experiments/results/`.
+
+---
+
 <img src="./docs/images/svf_logo_2.png" width="15%"><img src="./docs/images/svf_logo_3.png" width="85%">
 
 SVF provides reusable abstractions, graphs, and solvers for analyzing LLVM IR.

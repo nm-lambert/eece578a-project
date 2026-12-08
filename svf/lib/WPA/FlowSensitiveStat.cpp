@@ -460,9 +460,8 @@ void FlowSensitiveStat::statInOutPtsSize(const DFInOutMap& data, ENUM_INOUT inOr
         if (const StoreSVFGNode *store = SVFUtil::dyn_cast<StoreSVFGNode>(sn))
         {
             NodeID p = store->getDstNodeID();
-            // Reuse incomingObjects; what's already in there will be propagated forwarded
-            // as a WU/SU, and what's not (first defined at the store), will be added.
-            for (NodeID o : fspta->ander->getPts(p)) incomingObjects.set(o);
+            // Use AUX PTA (Andersen for baseline, ContextDDA for target) for store points-to
+            for (NodeID o : fspta->getAuxPTA()->getPts(p)) incomingObjects.set(o);
 
             _PotentialNumOfVarHaveINOUTPts[OUT_SET] += incomingObjects.count();
         }

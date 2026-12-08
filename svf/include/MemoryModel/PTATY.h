@@ -18,8 +18,10 @@ enum PTATY
     CSSummary_WPA,		///< Summary based context sensitive WPA
     FSDATAFLOW_WPA,	///< Traditional Dataflow-based flow sensitive WPA
     FSSPARSE_WPA,		///< Sparse flow sensitive WPA
+    FSSPARSE_DDA_WPA,	///< Sparse flow sensitive WPA with ContextDDA auxiliary analysis (target analysis)
     VFS_WPA,		///< Versioned sparse flow-sensitive WPA
     FSCS_WPA,			///< Flow-, context- sensitive WPA
+    CxtAux_WPA,		///< Context-sensitive DDA wrapped as BVData auxiliary PTA (AUX stage)
     CFLFICI_WPA,		///< Flow-, context-, insensitive CFL-reachability-based analysis
     CFLFSCI_WPA,		///< Flow-insensitive, context-sensitive CFL-reachability-based analysis
     CFLFSCS_WPA,	///< Flow-, context-, CFL-reachability-based analysis

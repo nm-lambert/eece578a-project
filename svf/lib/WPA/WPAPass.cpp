@@ -40,6 +40,7 @@
 #include "WPA/Andersen.h"
 #include "WPA/AndersenPWC.h"
 #include "WPA/FlowSensitive.h"
+#include "WPA/ContextAuxFlowSensitive.h"
 #include "WPA/VersionedFlowSensitive.h"
 #include "WPA/TypeAnalysis.h"
 #include "WPA/Steensgaard.h"
@@ -102,6 +103,9 @@ void WPAPass::runPointerAnalysis(PAG* pag, u32_t kind)
         break;
     case PTATY::FSSPARSE_WPA:
         _pta = new FlowSensitive(pag);
+        break;
+    case PTATY::FSSPARSE_DDA_WPA:
+        _pta = new ContextAuxFlowSensitive(pag);
         break;
     case PTATY::VFS_WPA:
         _pta = new VersionedFlowSensitive(pag);

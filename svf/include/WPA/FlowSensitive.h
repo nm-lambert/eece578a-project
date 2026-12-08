@@ -62,6 +62,8 @@ public:
         solveTime = sccTime = processTime = propagationTime = updateTime = 0;
         addrTime = copyTime = gepTime = loadTime = storeTime = phiTime = 0;
         updateCallGraphTime = directPropaTime = indirectPropaTime = 0;
+        auxTimeUs = svfgBuildTimeUs = primarySolveTimeUs = 0.0;
+        ander = nullptr;
         numOfProcessedAddr = numOfProcessedCopy = numOfProcessedGep = 0;
         numOfProcessedLoad = numOfProcessedStore = 0;
         numOfProcessedPhi = numOfProcessedActualParam = numOfProcessedFormalRet = 0;
@@ -125,7 +127,8 @@ public:
     }
     static inline bool classof(const PointerAnalysis *pta)
     {
-        return pta->getAnalysisTy() == PTATY::FSSPARSE_WPA;
+        return pta->getAnalysisTy() == PTATY::FSSPARSE_WPA
+               || pta->getAnalysisTy() == PTATY::FSSPARSE_DDA_WPA;
     }
     //@}
 
@@ -134,6 +137,14 @@ public:
     {
         return svfg;
     }
+
+    /// Return the auxiliary pointer analysis used to construct SVFG
+    virtual BVDataPTAImpl* getAuxPTA() const;
+
+    inline double getAuxTimeUs() const { return auxTimeUs; }
+    inline double getSvfgBuildTimeUs() const { return svfgBuildTimeUs; }
+    inline double getPrimarySolveTimeUs() const { return primarySolveTimeUs; }
+    inline const NodeBS& getStrongUpdateStores() const { return svfgHasSU; }
 
 protected:
     /// SCC detection
@@ -235,7 +246,7 @@ protected:
     //@}
 
     /// Return TRUE if this is a strong update STORE statement.
-    bool isStrongUpdate(const SVFGNode* node, NodeID& singleton);
+    virtual bool isStrongUpdate(const SVFGNode* node, NodeID& singleton);  // use virtual for ContextAuxFlowSensitive override
 
     /// Fills may/noAliases for the location/pointer pairs in cmp.
     virtual void countAliases(Set<std::pair<NodeID, NodeID>> cmp, unsigned *mayAliases, unsigned *noAliases);
@@ -309,6 +320,9 @@ protected:
     double storeTime;	///< time of store edges
     double phiTime;	///< time of phi nodes.
     double updateCallGraphTime; ///< time of updating call graph
+    double auxTimeUs;           ///< AUX analysis time in microseconds
+    double svfgBuildTimeUs;     ///< SVFG construction time in microseconds
+    double primarySolveTimeUs;  ///< Primary SFSA solve time in microseconds
 
     NodeBS svfgHasSU;
     //@}

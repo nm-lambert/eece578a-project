@@ -54,6 +54,7 @@ typedef CxtStmtDPItem<SVFGNode> CxtLocDPItem;
  */
 class ContextDDA : public CondPTAImpl<ContextCond>, public DDAVFSolver<CxtVar,CxtPtSet,CxtLocDPItem>
 {
+    friend class ContextDDAAuxPTA;
 
 public:
     /// Constructor
@@ -218,6 +219,10 @@ public:
     virtual const std::string PTAName() const override
     {
         return "Context Sensitive DDA";
+    }
+
+    AndersenWaveDiff* getAndersenAnalysis() const {
+        return DDAVFSolver<CxtVar,CxtPtSet,CxtLocDPItem>::getAndersenAnalysis();
     }
 
 private:

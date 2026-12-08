@@ -27,6 +27,8 @@
  *      Author: Yulei Sui
  */
 
+#include <chrono>
+
 #include "Util/Options.h"
 #include "WPA/WPAStat.h"
 #include "WPA/FlowSensitive.h"
@@ -49,7 +51,10 @@ void FlowSensitive::initialize()
 
     // TODO: support clustered aux. Andersen's.
     assert(!Options::ClusterAnder() && "FlowSensitive::initialize: clustering auxiliary Andersen's unsupported.");
+    auto auxStart = std::chrono::steady_clock::now();
     ander = AndersenWaveDiff::createAndersenWaveDiff(getPAG());
+    auto auxEnd = std::chrono::steady_clock::now();
+    auxTimeUs = std::chrono::duration<double, std::micro>(auxEnd - auxStart).count();
 
     // If cluster option is not set, it will give us a no-mapping points-to set.
     assert(!(Options::ClusterFs() && Options::PlainMappingFs())
@@ -68,13 +73,23 @@ void FlowSensitive::initialize()
         getPtCache().reset();
     }
 
+    auto svfgStart = std::chrono::steady_clock::now();
     svfg = memSSA.buildPTROnlySVFG(ander);
+    auto svfgEnd = std::chrono::steady_clock::now();
+    svfgBuildTimeUs = std::chrono::duration<double, std::micro>(svfgEnd - svfgStart).count();
 
     setGraph(svfg);
     //AndersenWaveDiff::releaseAndersenWaveDiff();
 }
+
+BVDataPTAImpl* FlowSensitive::getAuxPTA() const {
+	// Ret AUX Andersen analysis for SVFG construction
+    return ander;
+}
+
 void FlowSensitive::solveConstraints()
 {
+    auto solveStart = std::chrono::steady_clock::now();
     bool timeLimited = Options::FsTimeLimit() > 0;
     if (timeLimited)
     {
@@ -109,6 +124,8 @@ void FlowSensitive::solveConstraints()
 
     double end = stat->getClk(true);
     solveTime += (end - start) / TIMEINTERVAL;
+    auto solveEnd = std::chrono::steady_clock::now();
+    primarySolveTimeUs += std::chrono::duration<double, std::micro>(solveEnd - solveStart).count();
 
 }
 

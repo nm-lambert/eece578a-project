@@ -49,7 +49,7 @@ BVDataPTAImpl::BVDataPTAImpl(PAG* p, PTATY type, bool alias_check) :
     PointerAnalysis(p, type, alias_check), ptCache()
 {
     if (type == PTATY::Andersen_BASE || type == PTATY::Andersen_WPA || type == PTATY::AndersenWaveDiff_WPA
-            || type == PTATY::TypeCPP_WPA || type == PTATY::FlowS_DDA
+            || type == PTATY::TypeCPP_WPA || type == PTATY::FlowS_DDA || type == PTATY::CxtAux_WPA
             || type == PTATY::AndersenSCD_WPA || type == PTATY::AndersenSFR_WPA || type == PTATY::CFLFICI_WPA || type == PTATY::CFLFSCS_WPA)
     {
         // Only maintain reverse points-to when the analysis is field-sensitive, as objects turning
@@ -66,7 +66,7 @@ BVDataPTAImpl::BVDataPTAImpl(PAG* p, PTATY type, bool alias_check) :
         else if (Options::ptDataBacking() == PTBackingType::Persistent) ptD = std::make_unique<PersDiffPTDataTy>(getPtCache(), false);
         else assert(false && "BVDataPTAImpl::BVDataPTAImpl: unexpected points-to backing type!");
     }
-    else if (type == PTATY::FSSPARSE_WPA)
+    else if (type == PTATY::FSSPARSE_WPA || type == PTATY::FSSPARSE_DDA_WPA)
     {
         if (Options::INCDFPTData())
         {
