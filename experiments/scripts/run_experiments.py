@@ -331,7 +331,7 @@ def run_llvm_test_suite(trials=5, timeout_s=180, resume=False, benchmark=None):
         env = {**os.environ, "EXP_LOG_OUT": obs_path}
         used_small = False
         try:
-            rci, outi, _, ti_us = exec_bench(m["instr_bin"], b["args"], src_dir, stdin_data, env=env, timeout_s=45)
+            rci, outi, _, ti_us = exec_bench(m["instr_bin"], b["args"], src_dir, stdin_data, env=env, timeout_s=450)
             ref_out_for_instr = out3
         except subprocess.TimeoutExpired:
             if "small_args" not in b:
