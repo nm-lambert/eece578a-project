@@ -13,11 +13,11 @@ export DYLD_LIBRARY_PATH="${DYLD_LIBRARY_PATH:-}"
 source "$SVF_DIR/setup.sh" Release
 
 echo "[1/2] Running llvm-test-suite and PTABen experiments..."
-python "$SCRIPT_DIR/run_experiments.py"
+python3 "$SCRIPT_DIR/run_experiments.py"
 
 if [[ -f "$SCRIPT_DIR/analyze_and_plot.py" ]]; then
     echo "[2/2] Generating analysis summaries and plots..."
-    python "$SCRIPT_DIR/analyze_and_plot.py"
+    python3 "$SCRIPT_DIR/analyze_and_plot.py"
 fi
 
 echo "Experiments complete. Outputs written to results/"
